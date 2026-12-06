@@ -1,0 +1,9 @@
+node_modules
+.cache
+.env
+test
+.git
+*.md
+Dockerfile
+docker-compose.yml
+Claude outputs

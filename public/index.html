@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bitcoin &amp; BTC Treasury Analyzer</title>
+  <meta name="description" content="Bitcoin power law, 4-year cycle seasonality, whale volume, weekly TA, technical guide, plus amplification playbooks and CEBE treasury analytics." />
+  <!-- link previews (iMessage, X, Slack, Discord, LinkedIn…) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bitcoin &amp; BTC Treasury Analyzer" />
+  <meta property="og:url" content="https://bitcoinpowerlaw.live/" />
+  <meta property="og:title" content="Bitcoin &amp; BTC Treasury Analyzer · Power law × CEBE" />
+  <meta property="og:description" content="Bitcoin power-law corridor, 4-year cycle seasonality, whale volume, weekly TA &amp; technical guide, plus amplification playbooks and CEBE treasury analytics for MSTR, ASST, Metaplanet (3350), SWC &amp; Capital B." />
+  <meta property="og:image" content="https://bitcoinpowerlaw.live/og.png?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bitcoin &amp; BTC Treasury Analyzer: Bitcoin's price in its power-law corridor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bitcoin &amp; BTC Treasury Analyzer · Power law × CEBE" />
+  <meta name="twitter:description" content="Bitcoin power-law corridor, 4-year cycle seasonality, whale volume, weekly TA &amp; technical guide, plus amplification playbooks and CEBE treasury analytics for MSTR, ASST, Metaplanet (3350), SWC &amp; Capital B." />
+  <meta name="twitter:image" content="https://bitcoinpowerlaw.live/og.png?v=4" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f7931a'/%3E%3Cpath d='M7 24 C 13 23, 19 18, 25 7' stroke='%23000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand" href="/" id="brandHome">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="mk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffc46b"/></linearGradient></defs>
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#mk)" stroke-width="2"/>
+          <path d="M8 31 C 16 30, 25 23, 32 9" stroke="url(#mk)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <circle cx="32" cy="9" r="2.6" fill="#ffc46b"/>
+        </svg>
+        <div>
+          <div class="brand-name">Bitcoin &amp; BTC Treasury Analyzer</div>
+          <div class="brand-sub">Power law <span>×</span> CEBE</div>
+        </div>
+      </a>
+      <nav class="page-nav" id="pageNav" aria-label="Primary pages">
+        <a href="/" class="nav-tab on" data-page="bitcoin" aria-current="page">Bitcoin</a>
+        <a href="/mstr" class="nav-tab" data-page="treasury">BTC Treasury | CEBE</a>
+      </nav>
+    </div>
+
+    <nav class="sec-nav" id="btcSecNav" data-page-only="bitcoin" aria-label="Bitcoin sections">
+      <a href="#row-pl" class="sec-link on" data-target="row-pl"><span>01</span> Power Law</a>
+      <a href="#row-ta" class="sec-link" data-target="row-ta"><span>02</span> Technical Analysis</a>
+      <a href="#row-cycle" class="sec-link" data-target="row-cycle"><span>03</span> Cycle Seasonality</a>
+      <a href="#row-whales" class="sec-link" data-target="row-whales"><span>04</span> Whale Activity</a>
+    </nav>
+
+    <nav class="sec-nav" id="trSecNav" data-page-only="treasury" aria-label="Treasury sections" hidden>
+      <a href="#projector" class="sec-link on" data-target="projector"><span>01</span> Projection</a>
+      <a href="#row-cebe" class="sec-link" data-target="row-cebe"><span>02</span> CEBE</a>
+      <a href="#row-stock" class="sec-link" data-target="row-stock"><span>03</span> Common Stock</a>
+      <a href="#row-obl" class="sec-link" data-target="row-obl"><span>04</span> Obligations</a>
+    </nav>
+
+    <div class="controls">
+      <label class="ctl ctl-select" data-page-only="treasury" hidden>
+        <span class="ctl-label">Treasury <span class="info" tabindex="0" role="note" aria-label="Which bitcoin treasury company to analyse." data-tip="Which bitcoin treasury company to analyse.">i</span></span>
+        <select id="ticker" aria-label="Bitcoin treasury"></select>
+      </label>
+      <div class="ctl" data-page-only="treasury" hidden>
+        <span class="ctl-label">Range <span class="info" tabindex="0" role="note" aria-label="Time window for the treasury charts. Treasury era starts at the company&#x27;s first bitcoin purchase; → 2032 extends forward." data-tip="Time window for the treasury charts. Treasury era starts at the company&#x27;s first bitcoin purchase; → 2032 extends forward.">i</span></span>
+        <div class="seg" id="range" role="group" aria-label="Time range">
+          <button data-r="treasury" class="on">Treasury era</button>
+          <button data-r="2y">2Y</button>
+          <button data-r="1y">1Y</button>
+          <button data-r="all">All</button>
+          <button data-r="proj">→ 2032</button>
+        </div>
+      </div>
+      <details class="settings">
+        <summary class="icon-btn" aria-label="Chart settings" title="Chart settings">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+        </summary>
+        <div class="settings-pop glass">
+          <div class="settings-h">Chart settings</div>
+          <div class="ctl">
+            <span class="ctl-label">Time axis <span class="info" tabindex="0" role="note" aria-label="Log time spaces years by days since Bitcoin&#x27;s genesis, so the power law is a straight line. Linear is ordinary calendar time." data-tip="Log time spaces years by days since Bitcoin&#x27;s genesis, so the power law is a straight line. Linear is ordinary calendar time.">i</span></span>
+            <div class="seg" id="xmode" role="group" aria-label="Time axis scale">
+              <button data-x="log" class="on" title="Log time — the power law is a straight line">Log</button>
+              <button data-x="linear" title="Calendar time">Linear</button>
+            </div>
+          </div>
+          <label class="ctl ctl-select">
+            <span class="ctl-label">Power-law model <span class="info" tabindex="0" role="note" aria-label="Which power-law fit draws fair value: the published fit from Santostasi &amp; Perrenod (2026), log₁₀ P = −16.509 + 5.690 · log₁₀ t with σ = 0.302 dex; a live least-squares fit to all prices; or the classic Santostasi parameters." data-tip="Which power-law fit draws fair value: the published fit from Santostasi &amp; Perrenod (2026), log₁₀ P = −16.509 + 5.690 · log₁₀ t with σ = 0.302 dex; a live least-squares fit to all prices; or the classic Santostasi parameters.">i</span></span>
+            <select id="model" aria-label="Power-law model">
+              <option value="sp2026">Santostasi &amp; Perrenod 2026 · paper fit</option>
+              <option value="ols">Live OLS fit · β free</option>
+              <option value="classic">Santostasi classic · β 5.82</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      <button class="icon-btn" id="theme" aria-label="Toggle light / dark theme" title="Toggle theme">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="page-bitcoin" class="page">
+      <section class="hero-btc-wide glass" id="btcHeroSolo">
+        <div class="hero-btc-left">
+          <div class="eyebrow"><span class="dot live"></span>Bitcoin · live <span class="info" tabindex="0" role="note" aria-label="Live BTC spot price vs. power-law fair value and the ±2σ corridor. The gauge shows today’s log10 deviation (σ) from fair value." data-tip="Live BTC spot price vs. power-law fair value and the ±2σ corridor. The gauge shows today’s log10 deviation (σ) from fair value.">i</span></div>
+          <div class="hero-price" id="bBtcPrice">—</div>
+          <div class="hero-meta" id="bBtcMeta"></div>
+          <div class="gauge" id="bGauge" aria-label="Deviation from power-law fair value"></div>
+        </div>
+        <div class="kpis hero-quick-kpis" id="bQuickKpis"></div>
+      </section>
+
+      <div class="rows" id="btcRows">
+        <article class="row glass" id="row-pl">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">01 · Power law <span class="tag" id="plScaleTag">log–log</span> <button type="button" class="share-btn" data-share="row-pl" title="Share this section with preview image &amp; link" aria-label="Share Power law section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2 id="plTitle">Bitcoin price against its power-law corridor</h2>
+              <p class="row-desc" id="plDesc"></p>
+              <div class="inline-ctls">
+                <div class="seg" id="plRange" role="group" aria-label="Power-law window">
+                  <button data-r="all" class="on">All (2010→)</button>
+                  <button data-r="4y">4Y</button>
+                  <button data-r="2y">2Y</button>
+                  <button data-r="proj">→ 2032</button>
+                </div>
+              </div>
+            </div>
+            <div class="readout" id="ro-pl"></div>
+          </header>
+          <div class="legend" id="lg-pl"></div>
+          <div class="chart" id="ch-pl"></div>
+        </article>
+
+        <article class="row glass" id="row-ta">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">02 · Technical Analysis <span class="tag" id="taSrcTag">BTCUSDT.P · 1W</span> <button type="button" class="share-btn" data-share="row-ta" title="Share this section with preview image &amp; link" aria-label="Share Technical Analysis section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2>Technical Analysis</h2>
+              <p class="row-desc" id="taDesc">Weekly candles with 50W &amp; 200W SMA, Bollinger Bands (20, 2), Volume, Wilder RSI(14), and DSS Bressert (10, 9, 5).</p>
+              <div class="inline-ctls">
+                <div class="seg" id="taWin" role="group" aria-label="Technical analysis time window">
+                  <button data-w="2y">2Y</button>
+                  <button data-w="4y" class="on">4Y</button>
+                  <button data-w="8y">8Y</button>
+                  <button data-w="all">All</button>
+                </div>
+                <div class="seg" id="taScale" role="group" aria-label="Price y-axis scale">
+                  <button data-s="log" class="on">Log</button>
+                  <button data-s="lin">Linear</button>
+                </div>
+                <div class="ta-layers" id="taLayers" role="group" aria-label="Technical indicator layers">
+                  <label class="ta-chk"><input type="checkbox" value="sma" checked />50W &amp; 200W SMA</label>
+                  <label class="ta-chk"><input type="checkbox" value="bb" checked />Bollinger (20,2)</label>
+                  <label class="ta-chk"><input type="checkbox" value="vol" checked />Volume</label>
+                  <label class="ta-chk"><input type="checkbox" value="rsi" checked />RSI(14)</label>
+                  <label class="ta-chk"><input type="checkbox" value="dss" checked />DSS Bressert</label>
+                </div>
+              </div>
+            </div>
+            <div class="readout" id="ro-ta"></div>
+          </header>
+          <div class="ta-kpis kpis" id="taKpis"></div>
+          <div class="legend" id="lg-ta"></div>
+          <div class="ta-body">
+            <div class="chart" id="ch-ta"></div>
+            <aside class="div-guide" id="divGuide" aria-label="Divergence reference chart"></aside>
+          </div>
+        </article>
+
+        <article class="row glass" id="row-cycle">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">03 · 4 Year Cycle Seasonality <span class="cyc-badge" id="cycBadge"></span> <button type="button" class="share-btn" data-share="row-cycle" title="Share this section with preview image &amp; link" aria-label="Share 4 Year Cycle Seasonality section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2>4 Year Cycle Seasonality</h2>
+              <p class="row-desc">Current year YTD path (indexed to 0% on Jan 1) against historical Bitcoin 4-year cycle seasonality with ±1σ and ±2σ bands.</p>
+              <div class="inline-ctls">
+                <label class="ctl-inline"><span class="ctl-label">Cycle</span><select id="cycFilter" aria-label="4 year cycle seasonality filter">
+                  <option value="2">Midterm Year (2014, 2018, 2022, 2026)</option>
+                  <option value="3">Year 1 (2015, 2019, 2023)</option>
+                  <option value="0">Year 2 (2012, 2016, 2020, 2024)</option>
+                  <option value="1">Year 3 (2013, 2017, 2021, 2025)</option>
+                  <option value="all">All (2012+)</option>
+                </select></label>
+                <div class="seg" id="cycScale" role="group" aria-label="Seasonality y-axis scale">
+                  <button data-s="log" class="on">Log</button>
+                  <button data-s="lin">Linear</button>
+                </div>
+              </div>
+            </div>
+            <div class="readout" id="ro-cycle"></div>
+          </header>
+          <div class="legend" id="lg-cycle"></div>
+          <div class="chart" id="ch-cycle"></div>
+          <div class="cyc-heatmap" id="cycHeatmap" aria-label="Monthly return seasonality heatmap"></div>
+        </article>
+
+        <article class="row glass" id="row-whales">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">04 · Whale Activity <span class="tag" id="whaleUnitTag">normalized · % mcap</span> <button type="button" class="share-btn" data-share="row-whales" title="Share this section with preview image &amp; link" aria-label="Share Whale Activity section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2>Normalized on-chain &amp; whale activity</h2>
+              <p class="row-desc" id="whaleDesc">Daily or weekly adjusted on-chain transfer volume normalized by BTC market cap (% MCap), rolling average, spike detection (≥ +1.5σ), and ≥1K BTC whale supply change.</p>
+              <div class="inline-ctls">
+                <div class="seg" id="whaleInt" role="group" aria-label="Whale interval">
+                  <button data-i="day">Daily</button>
+                  <button data-i="week" class="on">Weekly</button>
+                </div>
+                <div class="seg" id="whaleUnit" role="group" aria-label="Whale volume unit">
+                  <button data-u="mcap" class="on">% MCap</button>
+                  <button data-u="usd">USD</button>
+                  <button data-u="btc">BTC</button>
+                </div>
+                <div class="seg" id="whaleWin" role="group" aria-label="Whale time window">
+                  <button data-w="90d">90D</button>
+                  <button data-w="1y">1Y</button>
+                  <button data-w="4y">4Y</button>
+                  <button data-w="8y">8Y</button>
+                  <button data-w="all" class="on">All</button>
+                </div>
+              </div>
+            </div>
+            <div class="readout" id="ro-whales"></div>
+          </header>
+          <div class="whale-kpis kpis" id="whaleKpis"></div>
+          <div class="legend" id="lg-whales"></div>
+          <div class="chart" id="ch-whales"></div>
+        </article>
+      </div>
+    </div>
+
+    <div id="page-treasury" class="page" hidden>
+      <section class="hero">
+        <div class="hero-btc glass">
+          <div class="eyebrow"><span class="dot live"></span>Bitcoin · live <span class="info" tabindex="0" role="note" aria-label="Live BTC spot price vs. power-law fair value and the ±2σ corridor. The gauge shows today’s log10 deviation (σ) from fair value." data-tip="Live BTC spot price vs. power-law fair value and the ±2σ corridor. The gauge shows today’s log10 deviation (σ) from fair value.">i</span></div>
+          <div class="hero-price" id="btcPrice">—</div>
+          <div class="hero-meta" id="btcMeta"></div>
+          <div class="gauge" id="gauge" aria-label="Deviation from power-law fair value"></div>
+        </div>
+        <div class="hero-treasury glass" id="treasuryCard">
+          <div class="tc-head">
+            <div>
+              <div class="eyebrow" id="tcEyebrow">Treasury</div>
+              <div class="tc-name" id="tcName">—</div>
+            </div>
+            <div class="pills" id="dataPills"></div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+        </div>
+      </section>
+
+      <section class="glass panel proj-panel" id="projector">
+        <div class="row-kicker">01 · Price projection <button type="button" class="share-btn" data-share="projector" title="Share this section with preview image &amp; link" aria-label="Share Price projection section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+        <h2>What a BTC price implies for the share price</h2>
+        <p class="row-desc">Pick a BTC price. The projection assumes BTC gets there when its power-law fair value does, and that until then the company follows its amplification playbook and its mNAV expands as BTC rises. The result is CEBE per share and an implied share price.</p>
+        <div class="proj-grid">
+          <aside class="proj-side" id="projSide">
+            <div class="proj-price">
+              <div class="proj-price-row"><span class="proj-price-v" id="projPriceV">—</span><span class="proj-price-s" id="projPriceS"></span></div>
+              <div class="proj-slider"><input type="range" id="projSlider" min="0" max="1000" value="500" aria-label="BTC price scenario" /><span class="sma-mark" id="projSmaMark" aria-hidden="true"><i>200W SMA</i></span></div>
+              <div class="proj-presets" id="projPresets"></div>
+              <div class="proj-chips" id="projChips"></div>
+            </div>
+            <div class="assump-grid compact" id="projAssumptions"></div>
+            <div class="assump-grid compact proj-pb" id="projPlaybook"></div>
+            <details class="assump">
+              <summary>Advanced · buying, funding &amp; balance sheet</summary>
+              <div class="assump-grid compact" id="projAdvanced"></div>
+              <p class="assump-note">By default, <b>Playbook</b> models credit issuance along the 200W SMA amplification curve, coupon/dividend carry, convertible note calls/puts/maturities, and common stock issuance above 1× mNAV. Switching funding mode lets you project fixed claims growth or constant claims per ₿ instead. Implied share price = CEBE NAV per share × the mNAV you choose; the market sets mNAV, so treat it as a scenario, not a forecast.</p>
+            </details>
+          </aside>
+          <div class="proj-main">
+            <div class="proj-strip" id="projStrip"></div>
+            <div class="proj-out" id="projOut"></div>
+            <details class="proj-math"><summary>Show the math</summary><p class="proj-formula" id="projFormula"></p></details>
+            <div class="proj-chart-head">
+              <span class="proj-chart-t" id="projChartT">Implied share price at each BTC price</span>
+              <div class="seg" id="projView" role="group" aria-label="Projector chart">
+                <button data-v="price" class="on">Share price</button>
+                <button data-v="sats">CEBE sats</button>
+              </div>
+            </div>
+            <div id="projChart" class="proj-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview glass">
+        <div class="ov-head">
+          <div><span class="ov-title">Navigator</span><span class="ov-sub">Full Bitcoin history on log–log axes · drag to set the window every chart below shares</span></div>
+          <div class="ov-right"><span class="ov-window" id="ovWindow"></span><button type="button" class="chip ov-reset" id="ovReset" title="Reset the window to the treasury era">↺ Reset</button></div>
+        </div>
+        <div id="overview" class="ov-chart"></div>
+      </section>
+
+      <section class="rows" id="rows">
+        <article class="row glass" id="row-cebe">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">02 · CEBE <span class="tag">common accretion</span> <button type="button" class="share-btn" data-share="row-cebe" title="Share this section with preview image &amp; link" aria-label="Share CEBE section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2>Bitcoin Per Share and CEBE</h2>
+              <p class="row-desc">CEBE sats per share marked daily against gross bitcoin per share. The shaded gap is bitcoin spoken for by senior claims.</p>
+            </div>
+            <div class="readout" id="ro-cebe"></div>
+          </header>
+          <div class="legend" id="lg-cebe"></div>
+          <div class="chart" id="ch-cebe"></div>
+        </article>
+
+        <article class="row glass" id="row-stock">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">03 · Common stock <span class="tag">USD</span> <button type="button" class="share-btn" data-share="row-stock" title="Share this section with preview image &amp; link" aria-label="Share Common stock section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2>Share price against CEBE NAV per share</h2>
+              <p class="row-desc">CEBE NAV/share = net sats per share × BTC price. The gap between the two lines is the premium (or discount) the market pays; hover for the numbers.</p>
+            </div>
+            <div class="readout" id="ro-stock"></div>
+          </header>
+          <div class="legend" id="lg-stock"></div>
+          <div class="chart" id="ch-stock"></div>
+        </article>
+
+        <article class="row glass" id="row-obl">
+          <header class="row-head">
+            <div class="row-titles">
+              <div class="row-kicker">04 · Obligations <span class="tag">senior claims</span> <button type="button" class="share-btn" data-share="row-obl" title="Share this section with preview image &amp; link" aria-label="Share Obligations section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 10.7a2.2 2.2 0 0 0-1.7.8L5.9 9a2.3 2.3 0 0 0 0-2l4.4-2.5a2.2 2.2 0 1 0-.6-1.3L5.3 5.7a2.2 2.2 0 1 0 0 4.6l4.4 2.5a2.2 2.2 0 1 0 2.3-2.1Z" fill="currentColor"/></svg>Share</button></div>
+              <h2 id="oblTitle">Every note, loan and preferred series, stacked</h2>
+              <p class="row-desc" id="oblDesc"></p>
+              <label class="inst-pick"><span class="ctl-label">Instrument <span class="info" tabindex="0" role="note" aria-label="Show all debt and preferred stacked, or pick one note or preferred series to see its history." data-tip="Show all debt and preferred stacked, or pick one note or preferred series to see its history.">i</span></span><select id="oblInst" aria-label="Obligation instrument"><option value="all">All instruments</option></select></label>
+            </div>
+            <div class="readout" id="ro-obl"></div>
+          </header>
+          <div class="legend" id="lg-obl"></div>
+          <div class="chart" id="ch-obl"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-h">CEBE data &amp; framework</div>
+        <p id="citeCebe">Data via <a href="https://cebetracker.io" target="_blank" rel="noopener">CEBE Tracker, cebetracker.io</a>. Common Equity Bitcoin Exposure (CEBE™) framework by Bobby Tierney, Tierney Analytics LLC — <a href="https://cebetracker.io/methodology/" target="_blank" rel="noopener">methodology</a> · <a href="https://cebetracker.io/framework/" target="_blank" rel="noopener">framework</a> · <a href="https://cebetracker.io/api/docs" target="_blank" rel="noopener">API</a> · MCP server <code>cebetracker.io/api/v1/mcp</code>.</p>
+        <p class="foot-small" id="citeCebeBasis"></p>
+      </div>
+      <div>
+        <div class="foot-h">Bitcoin power law</div>
+        <p>Giovanni Santostasi &amp; Stephen Perrenod (2026). A mechanistic derivation of the Bitcoin price power law: network adoption dynamics and generalised Metcalfe scaling. <i>Nonlinear Science</i> 8, 100172. <a href="https://doi.org/10.1016/j.nls.2026.100172" target="_blank" rel="noopener">doi:10.1016/j.nls.2026.100172</a>.</p>
+        <p class="foot-small" id="citePl"></p>
+      </div>
+      <div>
+        <div class="foot-h">Market data</div>
+        <p>Filings: <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a> — weekly 8-Ks, 10-Q/10-K cover pages and XBRL company facts, auto-pulled for MSTR and ASST. Smarter Web (SWC): UK regulatory news (RNS) via <a href="https://www.investegate.co.uk/company/SWC" target="_blank" rel="noopener">Investegate</a>. Metaplanet (3350) &amp; Capital B (ALCPB): English TDnet / press-release PDFs.</p>
+        <p>BTC daily: <a href="https://www.blockchain.com/explorer/charts/market-price" target="_blank" rel="noopener">Blockchain.com market price</a> + Coinbase Exchange daily candles. On-chain whale volume: <a href="https://coinmetrics.io/" target="_blank" rel="noopener">Coin Metrics Community API</a> (with Blockchain.com fallback). Weekly TA OHLCV: Binance Futures / Bybit, else Coinbase or Kraken daily candles grouped into Monday–Sunday UTC weeks (Blockchain.com last); the running week’s candle follows the live price; SMAs, Bollinger Bands, RSI, and DSS Bressert computed locally. Stocks: Yahoo Finance daily closes, split-adjusted and converted to USD.</p>
+        <p class="foot-small" id="citeFallback"></p>
+      </div>
+    </div>
+    <div class="foot-status" id="dataStatus" aria-live="polite"></div>
+    <div class="foot-base">Analytical tool, not investment advice. Figures computed locally with the published CEBE formula are labelled as such; CEBE's own snapshot figures carry their basis and as-of date.</div>
+  </footer>
+
+  <div class="date-pill" id="datePill" hidden></div>
+  <div class="tooltip" id="tip" role="tooltip" hidden></div>
+
+  <div class="share-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="share-dialog glass">
+      <div class="share-head">
+        <div>
+          <div class="row-kicker" id="shareModalKicker">Share section</div>
+          <h3 id="shareModalTitle">Preview &amp; deep link</h3>
+        </div>
+        <button type="button" class="chip share-close" id="shareClose" aria-label="Close share dialog">✕</button>
+      </div>
+      <div class="share-preview-wrap">
+        <img class="share-preview" id="sharePreviewImg" alt="Generated section preview card" />
+      </div>
+      <div class="share-link-row">
+        <input type="text" class="share-url" id="shareUrlInput" readonly aria-label="Shareable section link" />
+        <button type="button" class="chip share-primary" id="shareCopyUrl">Copy Link</button>
+      </div>
+      <div class="share-actions">
+        <button type="button" class="chip" id="shareCopyImg">Copy Image</button>
+        <a class="chip share-dl" id="shareDownloadImg" download="btc-treasury-section.png">Download PNG</a>
+        <button type="button" class="chip" id="shareNative" hidden>Share…</button>
+        <span class="share-status" id="shareStatus" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/d3.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

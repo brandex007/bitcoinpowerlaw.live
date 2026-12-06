@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Runtime caches & generated share previews
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local deploy & scratch outputs
+deploy.sh
+Claude outputs/
+
+# OS & editor artifacts
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, PIDs, coverage & temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.pid
+*.seed
+*.pid.lock
+coverage/
+.nyc_output/
+tmp/
+*.tmp

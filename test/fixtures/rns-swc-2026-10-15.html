@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="sentry-trace" content="b405f82e7b454eeb90cfaaf5407a5c61-46a9acc4297543d8-1"/><meta name="baggage" content="sentry-trace_id=b405f82e7b454eeb90cfaaf5407a5c61,sentry-sample_rate=1,sentry-transaction=%2Fannouncement%2F%7Bsource%7D%2F%7Bcompany%7D%2F%7Bheadline%7D%2F%7Bid%7D,sentry-public_key=2b457eead75d1b8f2d35beeef1394aea,sentry-org_id=4507072679510016,sentry-release=fd675ce0efe8521fd858023a9a6d1cce1de82c6d,sentry-environment=production,sentry-sampled=true,sentry-sample_rand=0.044269"/>
+    <script>
+        window.sentryOnLoad = function () {
+            Sentry.init({
+                environment: "production",
+                release: "fd675ce0efe8521fd858023a9a6d1cce1de82c6d",
+                tracesSampleRate: 1,
+                // OneTrust returns a plain-text "Blocked: ..." body to crawlers, which its SDK then fails to JSON.parse
+                // "Script error." is a cross-origin script failing with its details hidden by the browser; it can't be traced
+                // Also matches the "Event `ErrorEvent` captured as exception with message `Script error.`" wording
+                ignoreErrors: [/"Blocked: C"/, /(^|`)Script error\.?(`|$)/],
+                // Browser extensions inject their own scripts into the page, and reCAPTCHA's and TradingView's loaders break under old/bot browsers; none is ours to fix
+                denyUrls: [/onetrust\.com/i, /cookielaw\.org/i, /^(chrome|moz|safari(-web)?|ms-browser)-extension:\/\//i, /^webkit-masked-url:\/\//i, /\/recaptcha\/releases\//i, /tradingview\.com\/external-embedding\//i],
+                beforeSend: function (event) {
+                    if (/bot|crawler|spider|crawling|webindexer|facebookexternalhit|headless/i.test(navigator.userAgent)) {
+                        return null;
+                    }
+                    // Pre-2021 browsers (no Array.prototype.at, e.g. Chrome < 92) crash inside Sentry's own bundled web-vitals; mostly scanners
+                    if (!Array.prototype.at) {
+                        return null;
+                    }
+                    // jQuery never loaded (local copy and CDN fallback both failed, or scripts blocked); not actionable
+                    var message = event.exception && event.exception.values && event.exception.values[0] && event.exception.values[0].value;
+                    if (!window.jQuery && /^(\$|jQuery) is not defined/.test(message || '')) {
+                        return null;
+                    }
+                    // Highcharts parses fine as served, so a SyntaxError inside it means the browser got a truncated or rewritten copy
+                    var exception = event.exception && event.exception.values && event.exception.values[0];
+                    var frames = (exception && exception.stacktrace && exception.stacktrace.frames) || [];
+                    if (exception && exception.type === 'SyntaxError' && frames.some(function (frame) { return /highcharts|highstock/i.test(frame.filename || ''); })) {
+                        return null;
+                    }
+                    return event;
+                },
+            });
+        };
+    </script>
+    <script src="https://js-de.sentry-cdn.com/2b457eead75d1b8f2d35beeef1394aea.min.js" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+                <meta name="pageType" content="Announcement" />
+    <meta name="keywords"
+        content="announcements, investegate alerts, uk wire, uk news, news alerts, email news alerts, ftse news alerts, ftse email alerts, techMARK announcements, FTSE, regulatory news, rns announcements, ftse, equities, equity news, equity announcements, company news, shares,  corporate news, corporate financial news, corporate news releases, corporate finance news, company news, business news" />
+    <meta name="description"
+        content="Investegate announcements from Bitcoin Purchase" />
+    <script type="application/ld+json">
+        {
+            "@context":"http:\/\/schema.org\/",
+            "@type":"WebPage",
+            "name": "Bitcoin Purchase | Company Announcement | Investegate",
+            "description":"Investegate announcements from Bitcoin Purchase",
+            "keywords":"announcements, investegate alerts, uk wire, uk news, news alerts, email news alerts, ftse news alerts, ftse email alerts, techMARK announcements, FTSE, regulatory news, rns announcements, ftse, equities, equity news, equity announcements, company news, shares,  corporate news, corporate financial news, corporate news releases, corporate finance news, company news, business news",
+            "dateCreated": "2026-10-15 06:01:37",
+            "dateModified": "2026-10-15 06:04:13",
+            "url": "https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/bitcoin-purchase/9823646"
+        }
+    </script>
+    
+    <meta name="author" content="Investegate">
+    <meta property='og:title'
+        content='Bitcoin Purchase | Company Announcement | Investegate' />
+    <meta property='og:image' content='https://assets.investegate.co.uk/public/assets/images/linkedin-investegate-logo.jpg' />
+    <meta property='og:description'
+        content='Comprehensive details of regulatory and non regulatory announcements from FTSE 100, 250, AIM and techMARK quoted companies' />
+    <meta property='og:url' content='https://www.investegate.co.uk/announcement/rns/the-smarter-web-company-plc--swc/bitcoin-purchase/9823646' />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+
+    <link rel="stylesheet" href="https://assets.investegate.co.uk/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://assets.investegate.co.uk/public/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://assets.investegate.co.uk/public/assets/css/datatables.min.css">
+    <link rel="stylesheet" href="https://assets.investegate.co.uk/public/assets/css/style.css?v=3.0">
+    <link rel="stylesheet" href="https://assets.investegate.co.uk/public/assets/css/custom-style.css?v=4.3">
+    
+    <title>Bitcoin Purchase | Company Announcement | Investegate</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="https://assets.investegate.co.uk/public/favicon.ico?v=3">
+<link rel="icon" type="image/x-icon" href="https://assets.investegate.co.uk/public/favicon.ico?v=3">
+    
+            <script src="https://www.google.com/recaptcha/api.js?hl=&render=6LdU30QrAAAAAHIiXrGcsLpqK5Jw5vMy2HdzDeUe"></script>
+    
+    <!-- Default consent options for Cookies -->
+<script>
+    // Define dataLayer and the gtag function.
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    // Default ad_storage to 'denied'.
+    gtag('consent', 'default', {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        'wait_for_update': 500
+    });
+</script>
+
+<!-- OneTrust Cookies Consent Notice start for investegate.co.uk -->
+<script type="text/javascript"
+    src="https://cdn-ukwest.onetrust.com/consent/ee45a8b7-c18c-40ca-be40-292beb071965/OtAutoBlock.js"></script>
+<script src="https://cdn-ukwest.onetrust.com/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8"
+    data-domain-script="ee45a8b7-c18c-40ca-be40-292beb071965"></script>
+<!-- OneTrust Cookies Consent Notice end for investegate.co.uk -->
+<script type="text/javascript">
+    function OptanonWrapper() { }
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-TJ735P5');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Alphix Tag - Alphix Solutions (deferred: it reads document.body, which doesn't exist yet if it runs mid-parse) -->
+<script defer src="https://fml-x.com/load/7aebdd23-ec75-4fd3-9513-670dc872f79b"></script>
+
+<!-- ShareThis -->
+<script type='text/javascript'
+    src='https://platform-api.sharethis.com/js/sharethis.js#property=65cb29271eabb90019a547e3&product=inline-share-buttons'
+    async='async'></script>
+<!-- ShareThis End -->
+
+    <!-- Investegate GAM -->
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+
+<script>
+    window.googletag = window.googletag || {
+        cmd: []
+    };
+    googletag.cmd.push(function() {
+
+        var topBottom =
+                googletag.sizeMapping()
+                .addSize([0, 0], [[300, 50], [300, 250]])
+                .addSize([780, 0], [[728, 90]])
+                .addSize([994, 0], [[970, 90], [970, 250], [978, 250]])
+                .build();
+
+        var side =
+                googletag.sizeMapping()
+                .addSize([0, 0], [[300, 50], [300, 250]])
+                .addSize([994, 0], [[300, 250], [300, 600]])
+                .build();
+
+
+        var rns =
+                googletag.sizeMapping()
+                .addSize([0, 0], [[300, 50]])
+                .addSize([994, 0], [[835, 90]])
+                .build();
+                
+        var acrossTheMarketsSide =
+                googletag.sizeMapping()
+                .addSize([0, 0], [[350, 68]])
+                .addSize([400, 0], [[399, 78]])
+                //.addSize([780, 0], [[350, 68]])
+                //.addSize([994, 0], [[399, 78]])
+                .addSize([767, 0], [[290, 57]])
+                .addSize([991, 0], [[290, 57]])
+                .addSize([1199, 0], [[350, 68]])
+                .addSize([1440, 0], [[399, 78]])
+                .build();
+                
+        var acrossTheMarketsLarge =
+                googletag.sizeMapping()
+                .addSize([0, 0], [[350, 68]])
+                //.addSize([400, 0], [[]])
+                .addSize([767, 0], [[450, 69]])
+                .addSize([991, 0], [[610, 93]])
+                .addSize([1199, 0], [[730, 111]])
+                .addSize([1440, 0], [[836, 126]])
+
+                .build();
+
+        googletag.defineSlot('/22903178295/Investegate/Header', [[320, 100], [300, 250],[728, 90],[970, 90],[970, 250],[978, 250]], 'div-gpt-ad-1682581319355-0').defineSizeMapping(topBottom).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/SideUnit1', [[300, 600],[300, 250]], 'div-gpt-ad-1682581421104-0').defineSizeMapping(side).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/SideUnit2', [[300, 600],[300, 250]], 'div-gpt-ad-1682581469288-0').defineSizeMapping(side).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/ATMS', [[350, 68], 'fluid', [290, 57], [399, 78]], 'div-gpt-ad-1759841513795-0').defineSizeMapping(acrossTheMarketsSide).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/ATML', [[450, 69], [836, 126], 'fluid', [730, 111], [399, 78], [350, 68], [610, 93]], 'div-gpt-ad-1759916941007-0').defineSizeMapping(acrossTheMarketsLarge).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/Footer', [[320, 100], [300, 250], [728, 90],[970, 90],[970, 250],[978, 250]], 'div-gpt-ad-1682581501421-0').defineSizeMapping(topBottom).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/RNSBottom', [[300, 90], [835, 90]], 'div-gpt-ad-1722421295934-0').defineSizeMapping(rns).addService(googletag.pubads());
+        //googletag.defineSlot('/22903178295/Investegate/mid', [[320, 100], [300, 250], [728, 90],[970, 90],[970, 250],[978, 250]], 'div-gpt-ad-1732280773082-0').defineSizeMapping(topBottom).addService(googletag.pubads());
+        googletag.defineSlot('/22903178295/Investegate/mid', [[728, 90], [835, 90]], 'div-gpt-ad-1732534749707-0').addService(googletag.pubads());
+
+        
+                    // Announcement page only targetting
+            googletag.setConfig({ targeting: { "Announcement-Pages": "announcement" } });
+        
+        
+        
+        
+        
+        // Commented so we can use lazy loading for ads, as this setting prevents from working
+        //googletag.pubads().enableSingleRequest();
+
+        googletag.setConfig({
+            lazyLoad: {
+                // Fetch slots within 0.3 viewports.
+                fetchMarginPercent: 30,
+                // Render slots within 0.3 viewports.
+                renderMarginPercent: 30,
+                // Double the above values on mobile.
+                mobileScaling: 2.0,
+            },
+            // Collapse ad divs that come back empty (replaces the deprecated pubads().collapseEmptyDivs())
+            collapseDiv: 'ON_NO_FILL',
+        });
+
+        /* Register event handlers to observe lazy loading behavior, use to see when ads fetched and load
+        googletag.pubads().addEventListener("slotRequested", (event) => {
+            console.log("Ad fetched: " + event.slot.getSlotElementId());
+        });
+
+        googletag.pubads().addEventListener("slotOnload", (event) => {
+            console.log("Ad rendered: " + event.slot.getSlotElementId());
+        });
+        */
+        
+        googletag.enableServices();
+    });
+</script>
+<!-- Investegate END GAM -->
+
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ735P5" height="0" width="0"
+        style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div class="container">
+        <header>
+    <nav class="navbar navbar-expand-lg sub-menu">
+        <div class="container justify-content-end px-0">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span>
+                    <i class="fal fa-bars"></i>
+                </span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto" id="submenu-list">
+                                        <li class="nav-item">
+                        <a class="nav-link" href="https://www.investegate.co.uk/welcome">Welcome</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.investegate.co.uk/content">Articles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.investegate.co.uk/about-us">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.investegate.co.uk/contact-us">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.investegate.co.uk/help">Help</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="log-area mb-4">
+        <div class="container mt-4">
+            <div class="logo"><a href="https://www.investegate.co.uk"><img style="width: 340px;" alt="Investegate logo" src="https://assets.investegate.co.uk/public/assets/images/logo.png"></a></div>
+        </div>
+    </div>
+</header>        <div class="main-header">
+    <div class="main-header-links d-flex align-items-center justify-content-between flex-wrap">
+        <ul class="menu-list d-flex align-items-center" id="menu-list">
+            <li id="home-tab">
+                <a href="https://www.investegate.co.uk">Home</a>
+            </li>
+            <li>
+                <a href="https://www.investegate.co.uk/search-company">Companies</a>
+            </li>
+            <li id="advanced-search-tab">
+                <a href="https://www.investegate.co.uk/advanced-search">Advanced search</a>
+            </li>
+            <li id="announcement-archive-tab">
+                <a href="https://www.investegate.co.uk/announcement-archive">Archive</a>
+            </li>
+            <!--li id="short-positions-tab">
+                <a href="https://www.investegate.co.uk/short-positions">UK Short Positions</a>
+            </li-->
+            
+            <li id="meetings-tab">
+                <a  href="https://www.investegate.co.uk/meetings">Meetings</a>
+            </li>
+            <li id="ukn-tab">
+                <a href="https://www.uknewswire.co.uk/" target="_blank">UK Newswire<sup style="color:red">New</sup></a>
+            </li>
+        </ul>
+        <ul class="menu-list d-flex align-items-center">
+                        <li>
+                <a href="https://www.investegate.co.uk/login" id="login-option">Login</a>
+            </li>
+            <li>
+                <a href="https://www.investegate.co.uk/register" id="login-option">Register</a>
+            </li>
+                    </ul>
+    </div>
+</div>
+        <div class="text-center mt-2 google-ad-common google-ad-header">
+    <div id='div-gpt-ad-1682581319355-0' style='min-width: 728px; min-height: 90px;'>
+        <script>
+            googletag.cmd.push(function() {
+                googletag.display('div-gpt-ad-1682581319355-0');
+            });
+        </script>
+    </div>
+</div>        <div class="row small-gutter mt-2">
+            <div class="col-md-8">
+                                                    <!-- Headline display -->
+    <div class="art-board py-3">
+        <h1 id="main-title">Bitcoin Purchase</h1>
+    </div>
+
+    <!-- ShareThis BEGIN -->
+    <div class="sharethis-inline-share-buttons"></div>
+    <!-- ShareThis END -->
+
+            <div class="art-board py-3" id="ai-summary">
+            <div class="accordion" id="accordionSummary">
+                <h2 id="summary-header">Summary by AI <sup style="color:red">BETA</sup><span class="ai-summary-toggle">Close
+                        X</span></h2>
+
+                <div id="collapseSummary" class="collapse show" data-parent="#accordionSummary">
+                    The Smarter Web Company PLC has purchased an additional 83 Bitcoin for £5,202,111 at an average price of £62,676 per Bitcoin, increasing its total holdings to 2,830 Bitcoin with a net average purchase price of £81,979. The company also reduced its outstanding Coinbase strategic credit facility from approximately £17 million to £16 million using proceeds from a recent preferred share fundraise. The company reported a Quarter-to-Date BTC Yield of 1.98% on its treasury.
+                    <p id="summary-disclaimer"><a href="#" id="summary-disclaimer-link" data-toggle="modal"
+                            data-target="#modal-ai-summary-disclaimer"><small>Disclaimer*</small></a></p>
+                </div>
+            </div>
+        </div>
+    
+    <!-- New RNS Ad Block -->
+    <div id="ad-rns-content"></div>
+
+    <div class="art-board py-3 news-window">
+        
+            <div class="announcement-shadow-wrapper">
+                <template shadowrootmode="open">
+                    <style>
+    :host {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        font-family: inherit;
+        color: inherit;
+        line-height: inherit;
+    }
+    a {
+        color: #009da5;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    table {
+        max-width: 100%;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    .fr-view-element {
+        width: unset !important;
+        max-width: 100%;
+    }
+    .fr-view-element table {
+        width: unset !important;
+    }
+    .eqs-announcement table,
+    .prn-announcement table,
+    .gnw-announcement table,
+    .bzw-announcement table {
+        table-layout: fixed;
+        width: 100% !important;
+    }
+    .fnw-announcement img {
+        max-width: 100%;
+    }
+    @media screen and (max-width: 767px) {
+        .fr-view-element {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+        }
+        .fr-view-element > * {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+        .fr-view-element table {
+            margin-left: 0 !important;
+            max-width: 100%;
+        }
+    }
+</style>
+
+                    
+                                                                                                            <html xmlns="http://www.w3.org/1999/xhtml"><head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta http-equiv="Content-Style-Type" content="text/css" />
+		<meta name="generator" content="Aspose.Words for .NET 26.6.0" />
+		<title>
+		</title>
+		<style type="text/css">
+/*<![CDATA[*/
+/**/
+
+			@page Section_1 { size: 595.3pt 841.9pt margin-top: 72pt margin-right: 72pt margin-bottom: 72pt margin-left: 72pt -aw-footer-distance: 35.4pt -aw-header-distance: 35.4pt }
+			.aspose-root div.Section_1 { margin: 72pt; page: Section_1 }
+			.aspose-root { line-height: 108%; font-family: Calibri; font-size: 11pt; max-width: 600.3pt; width: 600.3pt; margin: 1pt auto; position: relative; display: block }
+			.aspose-root p { margin: 0 0 8pt }
+			.aspose-root li, .aspose-root table { margin-top: 0; margin-bottom: 8pt }
+			.aspose-root .BalloonText { margin-bottom: 0; line-height: normal; font-family: "Segoe UI"; font-size: 9pt; -aw-style-name: balloon-text }
+			.aspose-root .CommentSubject { margin-bottom: 8pt; line-height: normal; font-size: 10pt; font-weight: bold; -aw-style-name: comment-subject; -aw-style-parent: comment-text }
+			.aspose-root .CommentText { margin-bottom: 8pt; line-height: normal; font-size: 10pt; -aw-style-name: comment-text }
+			.aspose-root .Footer { margin-bottom: 0; line-height: normal; font-size: 11pt; -aw-style-name: footer }
+			.aspose-root .FooterReference { margin-top: 6pt; margin-bottom: 6pt; line-height: normal; font-family: "Times New Roman"; font-size: 8pt; -aw-style-name: 'Footer Reference'; -aw-style-parent: footer }
+			.aspose-root .Header { margin-bottom: 0; line-height: normal; font-size: 11pt; -aw-style-name: header }
+			.aspose-root .ListParagraph { margin-left: 36pt; margin-bottom: 8pt; line-height: 108%; font-size: 11pt; -aw-style-name: list-paragraph }
+			.aspose-root .Revision { margin-bottom: 0; line-height: normal; font-size: 11pt; -aw-style-name: revision }
+			.aspose-root span.BalloonTextChar { font-family: "Segoe UI"; font-size: 9pt }
+			.aspose-root span.CommentReference { font-size: 8pt; -aw-style-name: comment-reference }
+			.aspose-root span.CommentSubjectChar { font-size: 10pt; font-weight: bold }
+			.aspose-root span.CommentTextChar { font-size: 10pt }
+			.aspose-root span.FooterReferenceChar { font-family: "Times New Roman"; font-size: 8pt; -aw-style-name: 'Footer Reference Char' }
+			.aspose-root span.Hyperlink { text-decoration: underline; color: rgba(0, 0, 255, 1); -aw-style-name: hyperlink }
+			.aspose-root span.UnresolvedMention { color: rgba(96, 94, 92, 1); background-color: rgba(225, 223, 221, 1); -aw-style-name: unresolved-mention }
+			.aspose-root span.UnresolvedMention1 { color: rgba(96, 94, 92, 1); background-color: rgba(225, 223, 221, 1); -aw-style-name: 'Unresolved Mention1' }
+			.aspose-root span.en { font-family: Calibri; font-size: 11pt }
+			.aspose-root .TableGrid { }
+			.aspose-root .rn-1 { margin-bottom: 0; text-align: justify; line-height: 108%; font-size: 12pt }
+			.aspose-root .rn-2 { -aw-import: ignore }
+			.aspose-root .rn-3 { margin-top: 6pt; margin-bottom: 6pt; text-align: center; line-height: normal; font-size: 12pt }
+			.aspose-root .rn-4 { font-weight: bold; -aw-import: ignore }
+			.aspose-root .rn-5 { margin-bottom: 0; text-align: center; line-height: 108%; font-size: 12pt }
+			.aspose-root .rn-6 { font-weight: bold }
+			.aspose-root .rn-7 { margin: 0; padding-left: 0 }
+			.aspose-root .rn-8.ListParagraph { margin-left: 29pt; margin-bottom: 0; text-align: justify; line-height: 108%; padding-left: 7pt; font-family: serif; font-size: 12pt; -aw-font-family: 'Symbol'; -aw-font-weight: normal; -aw-number-format: '&#61623;' }
+			.aspose-root .rn-9 { font-family: Calibri }
+			.aspose-root .rn-10 { margin-bottom: 0; text-align: justify; line-height: 108%; font-size: 10pt }
+			.aspose-root .rn-11 { -aw-import: spaces }
+			.aspose-root .rn-12 { font-style: italic }
+			.aspose-root .rn-13 { margin-top: 6pt; margin-bottom: 6pt; text-align: justify; line-height: normal; font-size: 12pt }
+			.aspose-root .rn-14 { width: 272.9pt; padding-right: 5.4pt; padding-left: 5.4pt; vertical-align: top }
+			.aspose-root .rn-15 { width: 170.45pt; padding-right: 5.4pt; padding-left: 5.4pt; vertical-align: top }
+			.aspose-root .rn-16 { margin-top: 6pt; margin-bottom: 6pt; text-align: right; line-height: normal; font-size: 12pt }
+			.aspose-root .rn-17 { height: 26.15pt }
+		
+/**/
+/*]]>*/
+</style>
+	</head>
+	<body><img src="https://tracker.live.rns-distribution.com/track.live-rns/6338502_d9353a075fe0b610698e373da828b7e4.png" width="1" height="1" /><div style="text-align:left;font-family:Arial, Helvetica, sans-serif; font-size: 10pt;">  <div>Smarter Web Company PLC (The)</div>  <div>15 October 2026</div>  <div>&#160;</div></div><div class="aspose-root">
+		<div class="Section_1">
+			<p class="rn-1">
+				<span>15 October 2026</span>
+			</p>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<p class="rn-3">
+				<img src="https://dw6uz0omxro53.cloudfront.net/3848632/65101399-1e86-4f01-99cd-d95793379aa7.png" width="218" height="61" alt="TSWCF - The Smarter Web Company PLC | Overview | OTC Markets" style="-aw-left-pos:0pt; -aw-rel-hpos:column; -aw-rel-vpos:paragraph; -aw-top-pos:0pt; -aw-wrap-type:topbottom" /><br />
+			</p>
+			<p class="rn-3">
+				<span class="rn-4">&#160;</span>
+			</p>
+			<p class="rn-5">
+				<span class="rn-6">The Smarter Web Company PLC </span><br /><span class="rn-6">(&#8220;The Smarter Web Company&#8221; or the "Company")</span>
+			</p>
+			<p class="rn-5">
+				<span class="rn-6">Bitcoin Purchase</span>
+			</p>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<p class="rn-1">
+				<span>The Smarter Web Company announces the purchase of additional Bitcoin as part of &#8220;The 10 Year Plan&#8221; which includes an ongoing treasury policy of acquiring Bitcoin. Details are as follows:</span>
+			</p>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<ul type="disc" class="rn-7">
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Number of Bitcoin Purchased: 83 Bitcoin</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Average Purchase Price: &#163;62,676 per Bitcoin</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Amount Purchased: &#163;5,202,111</span>
+				</li>
+			</ul>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<ul type="disc" class="rn-7">
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Total Bitcoin Holdings: 2,830 Bitcoin</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Net Average Purchase Price: &#163;81,979 per Bitcoin</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Gross Bitcoin Purchases: &#163;240,747,000</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Gross Bitcoin Sales: &#163;8,745,918</span>
+				</li>
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">Net Bitcoin Purchases: &#163;232,001,082</span>
+				</li>
+			</ul>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<ul type="disc" class="rn-7">
+				<li class="ListParagraph rn-8">
+					<span class="rn-9">The Company has achieved a Quarter-to-Date BTC Yield* of 1.98% on its treasury</span>
+				</li>
+			</ul>
+			<p class="rn-1">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<p class="rn-10">
+				<span>*</span><span class="rn-11">&#160; </span><span class="rn-11">&#160;</span><span class="rn-12">As</span><span> </span><span class="rn-12">defined below</span>
+			</p>
+			<p class="rn-10">
+				<span style="font-style:italic; -aw-import:ignore">&#160;</span>
+			</p>
+			<p class="rn-13">
+				<span class="rn-6">Coinbase Strategic Credit Facility</span>
+			</p>
+			<p class="rn-13">
+				<span>The Company has applied some of the net proceeds from the recent fundraise of the preferred shares, announced on 12 October 2026, to reduce the outstanding amount under its strategic credit facility with Coinbase. Following the Bitcoin purchase, announced today, total drawings under the facility will decrease from approximately &#163;17 million to approximately &#163;16 million. </span>
+			</p>
+			<p class="rn-13">
+				<span>The Company continually reviews its capital allocation priorities and will continue to provide updates on any material drawdowns or repayments in future regulatory announcements. The loan remains secured against the Company&#8217;s existing Bitcoin holdings and is repayable without additional charges at the Company&#8217;s discretion.</span>
+			</p>
+			<p class="rn-13">
+				<span class="rn-2">&#160;</span>
+			</p>
+			<p style="margin-top:6pt; margin-bottom:6pt; text-align:justify; page-break-after:avoid; line-height:normal; font-size:12pt">
+				<span class="rn-6">Enquiries</span>
+			</p>
+			<table cellspacing="0" cellpadding="0" style="width:464.95pt; margin-bottom:0pt; border-collapse:collapse">
+				<tbody><tr style="height:12.9pt">
+					<td class="rn-14">
+						<p class="rn-13">
+							<span class="rn-6">The Smarter Web Company</span>
+						</p>
+						<p class="rn-13">
+							<span class="rn-6">CEO / CFO</span>
+						</p>
+						<p class="rn-13">
+							<span>Andrew Webley / Oliver Hewett</span>
+						</p>
+					</td>
+					<td class="rn-15">
+						<p class="rn-16">
+							<span>+44 (0) 117 313 0459</span>
+						</p>
+					</td>
+				</tr>
+				<tr class="rn-17">
+					<td class="rn-14">
+						<p class="rn-13">
+							<span class="rn-6">Tennyson Securities</span>
+						</p>
+						<p class="rn-13">
+							<span class="rn-6">Broker</span>
+						</p>
+						<p class="rn-13">
+							<span>Peter Krens</span>
+						</p>
+						<p class="rn-13">
+							<span class="rn-2">&#160;</span>
+						</p>
+					</td>
+					<td class="rn-15">
+						<p class="rn-16">
+							<span>+44 (0) 207 186 9030 </span>
+						</p>
+					</td>
+				</tr>
+				<tr class="rn-17">
+					<td class="rn-14">
+						<p class="rn-13">
+							<span class="rn-6">Strand Hanson Limited</span>
+						</p>
+						<p class="rn-13">
+							<span class="rn-6">Financial Adviser </span>
+						</p>
+						<p class="rn-13">
+							<span>James Bellman / Abigail Wennington</span>
+						</p>
+					</td>
+					<td class="rn-15">
+						<p class="rn-16">
+							<span>+44 (0) 207 409 3494</span>
+						</p>
+					</td>
+				</tr>
+			</tbody></table>
+			<p class="rn-13">
+				<span class="rn-4">&#160;</span>
+			</p>
+			<p class="rn-13">
+				<span class="rn-6">About The Smarter Web Company</span>
+			</p>
+			<p class="rn-13">
+				<span>The Company owns and operates digital services businesses focused on web design, development and digital marketing. The Company serves more than 500 client websites across a diverse range of sectors and generates a significant and growing proportion of its revenue through long-term client relationships and retained service arrangements.</span>
+			</p>
+			<p class="rn-13">
+				<span>The Company's strategy combines the operation and acquisition of cash-generative businesses with a Bitcoin treasury policy designed to build long-term Shareholder value (the "Bitcoin Treasury Policy"). The Directors believe that Bitcoin will form a significant part of the future global financial system and have therefore adopted this Bitcoin Treasury Policy under which Bitcoin is the Company's primary treasury reserve asset.</span>
+			</p>
+			<p class="rn-13">
+				<span>The primary objectives of the Bitcoin Treasury Policy are to support the Company&#8217;s overall capital position and to seek to increase Bitcoin per Ordinary Share over time, with a secondary objective of increasing the total number of Bitcoin held on the Company's balance sheet. The Directors believe that growing Bitcoin per share while simultaneously increasing the scale of the Company's Bitcoin holdings creates a stronger balance sheet and supports the Company as a whole in providing a more attractive investment proposition for existing and prospective Shareholders.</span>
+			</p>
+			<p class="rn-13">
+				<span>As the strength of the balance sheet increases, the Company believes it can access larger pools of capital on favourable terms, provided such capital raising activity remains accretive to Bitcoin per Ordinary Share. This creates a cycle in which capital can be deployed to pursue strategic acquisitions and acquire additional Bitcoin that strengthen the Company's operating businesses, increase revenues and cash generation, and further enhance the overall strength of the Company.</span>
+			</p>
+			<p class="rn-13">
+				<span>The Ordinary Shares are admitted to listing on the equity shares (commercial companies) category of the Official List and to trading on the Main Market of the London Stock Exchange under the ticker SWC and are quoted on the OTCQB Venture Market in the U.S. under the ticker TSWCF. The Ordinary Shares can also be traded on the Frankfurt Stock Exchange under the ticker 3M8.</span>
+			</p>
+			<p class="rn-13">
+				<span>Please also see "The 10 Year Plan", announced by the Company via regulatory information service at 7.00 a.m. on 28 April 2025 and available on the Company's website: https://www.smarterwebcompany.co.uk</span>
+			</p>
+			<p class="rn-13">
+				<span>Follow the Company on X: https://x.com/smarterwebuk</span>
+			</p>
+			<p class="rn-13">
+				<span>The Smarter Web Company's Legal Entity Identifier (LEI) is 213800VQO9FUG4PZMP73.</span>
+			</p>
+			<p class="rn-13">
+				<span>The Directors of the Company accept responsibility for the contents of this announcement.</span>
+			</p>
+			<p class="rn-13">
+				<span class="rn-6">Important Notice</span>
+			</p>
+			<p class="rn-13">
+				<span>The Smarter Web Company Plc holds treasury reserves and surplus cash in Bitcoin. Bitcoin is a type of cryptocurrency or cryptoasset. Whilst the Board of Directors of the Company considers holding Bitcoin to be in the best interests of the Company, the Board remains aware that the financial regulator in the UK (the Financial Conduct Authority or FCA) considers investment in Bitcoin to be high risk. An investment in the Company is not an investment in Bitcoin, either directly or by proxy. However, the Board of Directors of the Company consider Bitcoin to be an appropriate store of value and growth for the Company&#8217;s reserves and, accordingly, the Company is materially exposed to Bitcoin. Such an approach is innovative, and the Board of Directors of the Company wish to be clear and transparent with prospective and actual investors in the Company on the Company&#8217;s position in this regard.</span>
+			</p>
+			<p class="rn-13">
+				<span>The Company is neither authorised nor regulated in the conduct of its business by the FCA. And there is currently limited regulation of cryptocurrencies (such as Bitcoin) in the UK. As with most other investments, the value of Bitcoin can go down as well as up, and therefore the value of the Company&#8217;s Bitcoin holdings can fluctuate. The Company may not be able to realise its Bitcoin exposure for the same as it paid in the first place or even for the value the Company ascribes to its Bitcoin positions due to these market movements. An investment in the Company is not protected by the UK&#8217;s Financial Ombudsman Service or the Financial Services Compensation Scheme.</span>
+			</p>
+			<p class="rn-13">
+				<span>Nevertheless, the Board of Directors of the Company has taken the decision to invest in Bitcoin, and in doing so is mindful of the special risks Bitcoin presents to the Company&#8217;s financial position. These risks include (but are not limited to): (i) the value of Bitcoin can be highly volatile, with value dropping as quickly as it can rise. Investors in Bitcoin must be prepared to lose all money invested in Bitcoin; (ii) the Bitcoin market is largely unregulated. There is a risk of losing money due to risks such as cyber-attacks, financial crime and counterparty failure; (iii) the Company may not be able to buy or sell its Bitcoin at will. The ability to buy or sell Bitcoin depends on various factors, including the supply and demand in the market at the relevant time. Operational failings such as technology outages, cyber-attacks and comingling of funds could cause unwanted delay; and (iv) cryptoassets are characterised in some quarters by high degrees of fraud, money laundering and financial crime. In addition, there is a perception in some quarters that cyber-attacks are prominent which can lead to theft of holdings or ransom demands. The Board of Directors of the Company does not subscribe to such a negative view, especially in relation to Bitcoin. However, prospective investors in the Company are encouraged to do your own research before investing.</span>
+			</p>
+			<p class="rn-13">
+				<span>BTC Yield is a key performance indicator (KPI) that reflects the percentage change in the ratio of Total Bitcoin Holdings to Shares In Issue (Fully Diluted) over a given period. The Company uses BTC Yield to assess the performance of its Bitcoin acquisition strategy, which is intended to be accretive to shareholders.</span>
+			</p>
+			<p class="rn-13">
+				<span>Quarter-to-Date BTC Yield specifically measures this percentage change from the end of the third calendar quarter (30 September 2026) up to the present date.</span>
+			</p>
+			<p class="rn-13">
+				<span>Diluted Market Cap is defined as the Company&#8217;s current share price multiplied by the fully diluted shares in issue.</span>
+			</p>
+			<p class="rn-13">
+				<span>Enterprise Value is defined as the sum of the Diluted Market Cap and our total notional debt, less our treasury cash balance.</span>
+			</p>
+			<p class="rn-13">
+				<span>Net Asset Value is defined as the sum of the market value of Bitcoin held and our treasury cash balance, less total notional debt.</span>
+			</p>
+			<p class="rn-13">
+				<span>Fully Diluted EV vs. BTC Value is calculated as Fully Diluted Enterprise Value / (Total BTC Holdings * Current BTC Market Price).</span>
+			</p>
+			<p class="rn-13">
+				<span>Gross Sats per Fully Diluted Share is calculated as Total Bitcoin held (in Sats) / Fully Diluted Shares</span>
+			</p>
+			<p class="rn-13">
+				<span>Net Sats per Fully Diluted Share is calculated as (((Total Bitcoin Value + Treasury Cash Balance &#8211; Total Debt) / Bitcoin price ) / Fully Diluted Shares ) x 100,000,000</span>
+			</p>
+		</div>
+	
+</div><div style="text-align:left;font-family:Arial, Helvetica, sans-serif; font-size: 10pt;"><div>This information is provided by RNS, the news service of the London Stock Exchange. RNS is approved by the Financial Conduct Authority to act as a Primary Information Provider in the United Kingdom. Terms and conditions relating to the use and distribution of this information may apply. For further information, please contact <a href="mailto:rns@lseg.com">rns@lseg.com</a> or visit <a href="http://www.rns.com/">www.rns.com</a>.<br/><br/>RNS may use your IP address to confirm compliance with the terms and conditions, to analyse how you engage with the information contained in this communication, and to share such analysis on an anonymised basis with others as part of our commercial services. For further information about how RNS and the London Stock Exchange use the personal data you provide us, please see our <a href="https://www.lseg.com/privacy-and-cookie-policy">Privacy Policy</a>.</div><div>&#160;</div>  END</div><div>&#160;</div><div>&#160;</div></body></html>
+                            
+                                    </template>
+            </div>
+            <script>
+                if (!HTMLTemplateElement.prototype.hasOwnProperty('shadowRootMode')) {
+                    document.querySelectorAll('template[shadowrootmode]').forEach(function (template) {
+                        var shadowRoot = template.parentElement.attachShadow({ mode: template.getAttribute('shadowrootmode') || 'open' });
+                        shadowRoot.appendChild(template.content);
+                        template.remove();
+                    });
+                }
+            </script>
+            </div>
+
+    <div class="modal fade investegate-common-modal ai-summary-disclaimer-modal" id="modal-ai-summary-disclaimer"
+    data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center justify-content-between"
+                style="padding: 12px 16px !important; background: #002060;">
+                <h5 class="modal-title mb-0" id="staticBackdropLabel"
+                    style="color: #ffffff; font-size: 18px; font-weight: 600; line-height: 1.2; font-family: 'Montserrat', sans-serif;">
+                    AI Summary Disclaimer <span class="badge badge-warning"
+                        style="font-size: 11px; vertical-align: middle; margin-left: 6px; font-weight: 700; padding: 3px 6px;">BETA</span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                    style="color: #ffffff; opacity: 1; margin: 0; padding: 0 4px; font-size: 24px; line-height: 1; text-shadow: none;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 14px;">The content you are viewing has been generated or assisted by artificial
+                    intelligence (AI). While efforts are made to ensure accuracy and clarity, AI-generated text may
+                    contain inaccuracies, outdated information, or subjective interpretations. This content is intended
+                    for general informational purposes only and should not be considered professional advice or factual
+                    confirmation.</p>
+
+                <p style="font-size: 14px;">We encourage you to independently verify any information provided,
+                    especially if it will be relied upon for making decisions or taking action. Any reliance you place
+                    on this material is strictly at your own risk. The AI system that produced this content cannot
+                    assess the specifics of individual circumstances, and results may vary based on context and
+                    individual needs.</p>
+                <!--
+                <div class="modal-footer common-button-group">
+                </div>
+                -->
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- /22903178295/Investegate/RNSBottom -->
+    <div class="text-center google-ad-common rns-ad">
+        <div id='div-gpt-ad-1722421295934-0'>
+            <script>
+                googletag.cmd.push(function () {
+                    googletag.display('div-gpt-ad-1722421295934-0');
+                });
+            </script>
+        </div>
+    </div>
+
+            </div>
+            <div class="col-md-4">
+                        <div class="art-board mb-2">
+            <h2 style="margin-bottom:10px;">Companies</h2>
+                            <a href="https://www.investegate.co.uk/company/SWC" style="font-size:14px;">The Smarter Web Company Plc
+                    (SWC)</a><br />
+                    </div>
+                    <!-- FTSE price chart from Trading View -->
+<div class="art-board" style="margin-top:0px !important;">
+    <!-- TradingView Widget BEGIN -->
+<div class="tradingview-widget-container">
+<h6 align="center"><b>UK 100</b></h6>
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">FTSE quotes</span></a> by TradingView</div>
+  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+  {
+  "symbols": [
+    [
+      "SPREADEX:FTSE|1D|GBP"
+    ]
+  ],
+  "chartOnly": true,
+  "width": "100%",
+  "height": "100%",
+  "locale": "en",
+  "colorTheme": "light",
+  "autosize": true,
+  "showVolume": false,
+  "showMA": false,
+  "hideDateRanges": false,
+  "hideMarketStatus": true,
+  "hideSymbolLogo": true,
+  "scalePosition": "right",
+  "scaleMode": "Normal",
+  "fontFamily": "-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
+  "fontSize": "10",
+  "noTimeScale": false,
+  "valuesTracking": "1",
+  "changeMode": "no-values",
+  "chartType": "line",
+  "lineWidth": 3,
+  "lineType": 0,
+  "dateRanges": [
+    "1d|3",
+    "1m|30",
+    "3m|60",
+    "12m|1D",
+    "60m|1W",
+    "all|1M"
+  ]
+}
+  </script>
+</div>
+<!-- TradingView Widget END -->
+<style>
+    .tradingview-widget-container {
+        max-height: 310px;
+        overflow-y: auto;
+    }
+
+    .tradingview-widget-container iframe {
+        height: 250px !important;
+    }
+</style></div>
+
+<!-- IMC Static ad -->
+<div id="imc-meetings-widget" style="margin-top:20px;overflow:hidden;margin-bottom:20px;">
+    <a href="https://www.investegate.co.uk/meetings?utm_source=imc-ad&amp;utm_medium=website&amp;utm_campaign=imc-landing-page&amp;utm_id=imc-landing-page&amp;utm_content=imc-ad&quot; title=&quot;Investor Meet Company View Meetings">
+        <img alt="Investor Meet Company View Meetings" class="img-responsive" src="/assets/images/imc/imc-view-meetings@1x.gif" srcset="/assets/images/imc/imc-view-meetings@1x.gif 1x, /assets/images/imc/imc-view-meetings@2x.gif 2x, /assets/images/imc/imc-view-meetings@3x.gif 3x" style="width:100%;height:auto;">
+    </a>
+</div>
+
+
+
+<!-- Ad block 1 -->
+<div class="add-block text-center">
+    <div id='div-gpt-ad-1682581469288-0' style='min-width: 300px; min-height: 250px;margin-bottom:20px;'>
+        <script>
+            googletag.cmd.push(function() {
+                googletag.display('div-gpt-ad-1682581469288-0');
+            });
+        </script>
+    </div>
+</div>
+
+<!-- IMC upcoming meetings Widget -->
+<div id="imc-meetings-widget" style="margin-top:0px;overflow:hidden;margin-bottom:20px;">
+    <div ref="imcContainer" class="imc-widget-container">
+        <div class="imc-container-widget"></div>
+        <script type="text/javascript" src="https://widgets.investormeetcompany.com/imc-embed-widget.js" async>
+        {
+            "width": "100%",
+            "height": "370",
+            "locale": "en",
+            "autosize": true,
+            "fontFamily": "-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
+            "fontSize": 10,
+            "widgetPadding" : 0,
+            "buttonColor": "#132346",
+            "borderColor": "#CBD5E1",
+            "roundedBorders": true,
+            "buttonColor":  0,
+            "viewMeetingsUrl":  "https://www.investormeetcompany.com/upcoming-meetings?utm_source=imc-widget&utm_medium=website&utm_campaign=imc-landing-page&utm_id=imc-landing-page&utm_content=imc-widget"
+        }
+        </script>
+    </div>
+</div>
+
+<!-- Ad block 2 -->
+<div class="add-block text-center">
+    <div id='div-gpt-ad-1682581421104-0' style='min-width: 300px; min-height: 250px;margin-bottom:20px;'>
+        <script>
+            googletag.cmd.push(function() {
+                googletag.display('div-gpt-ad-1682581421104-0');
+            });
+        </script>
+    </div>
+</div>
+
+<!-- Director Dealings -->
+<div class="art-board">
+    <div class="head-area mb-3">
+        <h2 style="margin-bottom:10px;">Latest directors dealings</h2>
+    </div>
+    <div class="directors-list">
+        <ul>
+                        <li>
+                <span>2 days ago</span>
+                <a href="https://www.investegate.co.uk/announcement/rns/close-brothers-group--cbg/director-pdmr-shareholding/9863584">Close Brothers Group</a>
+            </li>
+                        <li>
+                <span>2 days ago</span>
+                <a href="https://www.investegate.co.uk/announcement/rns/savannah-energy--save/director-pdmr-shareholding/9863583">Savannah Energy</a>
+            </li>
+                        <li>
+                <span>2 days ago</span>
+                <a href="https://www.investegate.co.uk/announcement/prn/mid-wynd-international-inv-trust--mwy/director-pdmr-shareholding/9863575">Mid Wynd International Inv Trust</a>
+            </li>
+                        <li>
+                <span>2 days ago</span>
+                <a href="https://www.investegate.co.uk/announcement/rns/dillistone-group--dsg/director-pdmr-shareholding/9863570">Dillistone Group</a>
+            </li>
+                        <li>
+                <span>2 days ago</span>
+                <a href="https://www.investegate.co.uk/announcement/rns/ssp-group--sspg/director-pdmr-shareholding/9863564">SSP Group</a>
+            </li>
+                    </ul>
+        <div class="directors-list-footer mt-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <span>
+                    <a href="/category/directors-dealings">All directors dealings today</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+                <div class="text-center google-ad-common">
+    <div id='div-gpt-ad-1682581501421-0'>
+        <script>
+            googletag.cmd.push(function() {
+                googletag.display('div-gpt-ad-1682581501421-0');
+            });
+        </script>
+    </div>
+</div>        <footer class="mt-2">
+    <p>
+        All intraday prices are subject to a delay of fifteen (15) minutes.
+    </p>
+    <p>
+        Investegate takes no responsibility for the accuracy of the information within this site.
+    </p>
+    <p>
+        The announcements are supplied by the denoted source. Queries about the content of an announcement should be directed to the source. Investegate reserves the right to publish a filtered set of announcements. NAV, EMM/EPT, Rule 8 and FRN Variable Rate Fix announcements are filtered from this site.
+    </p>
+    <div class="footer-bottom d-flex align-items-center flex-wrap justify-content-between">
+        <div>
+            <div class="logo"><a href="https://www.investegate.co.uk"><img style="width: 300px;" alt="Investegate logo" src="https://assets.investegate.co.uk/public/assets/images/logo-white.png"></a></div>
+        </div>
+        <div>
+            <span class="copywrite text-center">
+                © 2026 Investor Meet Company Ltd
+            </span>
+            <span class="link">
+                <a href="https://www.investegate.co.uk/privacy-policy">Privacy and Cookie Policy</a>
+                <a href="https://www.investegate.co.uk/terms-of-use">Terms</a>
+                <a href="https://www.investegate.co.uk/acceptable-use-policy">Acceptable Use Policy</a>
+            </span>
+            <br/>
+            <span class="link">
+                <a href="https://www.investegate.co.uk/advertise">Advertise with Us</a>
+            </span>
+        </div>
+        <div>
+            <span class="link text-center d-block" style="color:white">
+                Our other sites
+            </span>
+            <div class="footer-links">
+                <ul class="d-flex">
+                    <li><a href="https://www.investormeetcompany.com" target="_blank">Investor Meet Company</a></li>
+                    <li><a href="https://www.bookbuild.live/" target="_blank">Bookbuild</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>    </div>
+
+    <!-- scripts -->
+    <script src="https://assets.investegate.co.uk/public/assets/js/jquery.min.js"></script>
+<script>
+    window.jQuery || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"><\/script>');
+</script>
+    <script src="https://assets.investegate.co.uk/public/assets/js/popper.min.js"></script>
+    <script src="https://assets.investegate.co.uk/public/assets/js/bootstrap.min.js"></script>
+    <script src="https://assets.investegate.co.uk/public/assets/js/datatables.min.js"></script>
+    <script src="https://assets.investegate.co.uk/public/assets/js/custom.js"></script>
+        <div class="modal fade investegate-common-modal private-investor-modal" id="modal-ownership" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">This website is for Private Investors*</h5>
+            </div>
+            <div class="modal-body">
+                <div class="common-button-group text-center">
+                    <button type="button" class="btn btn-primary" id="private-investor" onclick="javascript:NonLoginPrivateUser();" >I am a Private Investor</button>
+                </div>
+                <br/>
+                <p>*A <strong>Private Investor</strong> is a recipient of the information who meets all of the conditions set out below, the recipient:</p>
+                <ol>
+                    <li>Obtains access to the information in a personal capacity;</li>
+                    <li>Is not required to be regulated or supervised by a body concerned with the regulation or supervision of investment or financial services;</li>
+                    <li>Is not currently registered or qualified as a professional securities trader or investment adviser with any national or state exchange, regulatory authority, professional association or recognised professional body;</li>
+                    <li>Does not currently act in any capacity as an investment adviser, whether or not they have at some time been qualified to do so;</li>
+                    <li>Uses the information solely in relation to the management of their personal funds and not as a trader to the public or for the investment of corporate funds;</li>
+                    <li>Does not distribute, republish or otherwise provide any information or derived works to any third party in any manner or use or process information or derived works for any commercial purposes.</li>
+                </ol>
+                <p>Please note, this site uses cookies. Some of the cookies are essential for parts of the site to operate and have already been set. You may delete and block all cookies from this site, but if you do, parts of the site may not work. To find out more about the cookies used on Investegate and how you can manage them, see our Privacy and Cookie Policy</p>
+                <p>To continue using Investegate, please confirm that you are a private investor as well as agreeing to our <a href="https://www.investegate.co.uk/privacy-policy">Privacy and Cookie Policy</a> & <a href="https://www.investegate.co.uk/terms-of-use">Terms</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    // Cookie Setting
+    function SetCookie( name, value, expires, path, domain, secure ){
+        var today = new Date();
+        today.setTime( today.getTime() );
+    
+        /*
+        if the expires variable is set, make the correct 
+        expires time, the current script below will set 
+        it for x number of days, to make it for hours, 
+        delete * 24, for minutes, delete * 60 * 24
+        */
+        if ( expires )
+        {
+        expires = expires * 1000 * 60 * 60 * 24;
+        }
+        var expires_date = new Date( today.getTime() + (expires) );
+    
+        document.cookie = name + "=" +escape( value ) +
+        ( ( expires ) ? ";expires=" + expires_date.toGMTString() : "" ) + 
+        ( ( path ) ? ";path=" + path : ";path=/" ) + 
+        ( ( domain ) ? ";domain=" + domain : "" ) +
+        ( ( secure ) ? ";secure" : "" );
+    }
+
+    /// To Get specified Cookie value
+    function GetCookie(name) 
+    {
+        var start = document.cookie.indexOf(name+"=");
+        var len = start+name.length+1;
+        if ((!start) && (name != document.cookie.substring(0,name.length))) return '';
+        if (start == -1) return '';
+        var end = document.cookie.indexOf(";",len);
+        if (end == -1) end = document.cookie.length;
+        return unescape(document.cookie.substring(len,end));
+    }
+    
+    function NonLoginPrivateUser() {
+        // 90 day cookie to stop popup
+        SetCookie('utype', 'PI', 90);
+        $("#modal-ownership").modal("hide");
+    }   
+
+    /// To Get specified Cookie value
+    function GetPICookie(name) 
+    {
+        var start = document.cookie.indexOf(name+"=");
+        var len = start+name.length+1;
+        if ((!start) && (name != document.cookie.substring(0,name.length))) return '';
+        if (start == -1) return '';
+        var end = document.cookie.indexOf(";",len);
+        if (end == -1) end = document.cookie.length;
+        return unescape(document.cookie.substring(len,end));
+    }
+
+    $(document).ready(function () { 
+        if(GetPICookie("utype") != 'PI'){
+            $("#modal-ownership").modal("show");
+        }
+    });
+</script>        <div class="modal fade investegate-common-modal announcement-limit-modal" id="modal-announcement-limit" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticAnnouncementLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="signupModalLabel">
+                    Create an Account
+                </h5>
+                <!--
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                -->
+            </div>
+
+            <div class="modal-body">
+                <p style="font-size: 16px; font-family: 'Montserrat';">
+                    Create your FREE account to receive personalised announcements, watchlists, market updates, investment insights and new features.
+                </p>
+            </div>
+
+            <div class="modal-footer" style="justify-content: center;">
+                <a href="https://www.investegate.co.uk/register" class="btn btn-primary">
+                    Sign Up
+                </a>
+
+                <a href="https://www.investegate.co.uk/login" class="btn btn-outline-secondary">
+                    Log In
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>    <div class="modal fade investegate-common-modal announcement-limit-signed-in-modal" id="modal-announcement-limit-signed-in" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticAnnouncementSignedInLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="signupModalLabel">
+                    Personalise your experience
+                </h5>
+                <!--
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                -->
+            </div>
+
+            <div class="modal-body">
+                <p style="font-size: 16px; font-family: 'Montserrat';">
+                    Tell us a little about yourself to receive personalised content, announcements and relevant investment opportunities.
+                </p>
+            </div>
+
+            <div class="modal-footer" style="justify-content: center;">
+                <a href="https://www.investegate.co.uk/my-account#profile" class="btn btn-primary">
+                    Complete Profile
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+    <script>
+        // Turning off datatables errors and instead putting them in the console
+        if ($.fn.dataTable !== undefined) {
+            $.fn.dataTable.ext.errMode = 'none';
+            $.fn.dataTable.ext.errMode = function (settings, helpPage, message) {
+                // Need to add some kind of error message alert here to explain what has happened or why data is not showing
+                //$('#DataTables_Table_0 tbody').html('Something went wrong.');
+                //console.log(message);
+            };
+        }
+        var urlPath = window.location.href;
+        var urlOrigin = window.location.origin;
+
+        $('#menu-list').find('a').each(function () {
+            if ($(this).attr('href') == urlPath) {
+                $(this).closest('li').addClass('active')
+            }
+
+            if (urlOrigin + '/' == urlPath && $(this).attr('href') == urlOrigin) {
+                $(this).closest('li').addClass('active')
+            }
+        });
+
+        if (($('#menu-list form').attr('action')) == urlPath) {
+            $('#menu-list form').find('li').addClass('active')
+        }
+    </script>
+    <!-- Pubmatic Pixel -->
+<script>
+    var gaudsrc = function () {
+        var c, d, p = "1689863862771", a = "https://image6.pubmatic.com/AdServer/UCookieSetPug?",
+            b = a + "rd=https%3A//aud.pubmatic.com/AdServer/Artemis%3Fdpid%3D686%26addseg%3D" + p;
+        return "undefined" != typeof window.top.__tcfapi && (window.top.__tcfapi("getTCData", 2, (a, b) => {
+            b && (c = a.tcString, d = a.gdprApplies ? "1" : "0")
+        }, [1, 2, 3]), b = b.replace(a, a + "" + ["gdpr=", d, "&gdpr_consent=", c].join("") + "&")), b
+    },
+        pix = document.createElement("img");
+    pix.src = gaudsrc();
+</script>
+            <script>
+        $('#summary-header').click(function () {
+            if ($('#collapseSummary').hasClass('show')) {
+                $('.ai-summary-toggle').html('');
+            } else {
+                $('.ai-summary-toggle').html('Close X');
+            }
+            $('#collapseSummary').collapse('toggle');
+        });
+
+        // Load RNS Ad
+        $(document).ready(function () {
+            $.get('https://www.investegate.co.uk/ad/rns/get', function (response) {
+                if (response && response !== 'NO_AD') {
+                    $('#ad-rns-content').html(response);
+                }
+            });
+        });
+
+                    // Signup modal logic for non-logged in users
+            document.addEventListener('DOMContentLoaded', function () {
+
+                const storageKey = 'announcements_viewed';
+
+                let announcementsViewed = localStorage.getItem(storageKey);
+
+                //console.log(announcementsViewed);
+                //console.log(isNaN(announcementsViewed));
+                if (!announcementsViewed || isNaN(announcementsViewed)) {
+                    console.log('Setting announcements_viewed to 0');
+                    localStorage.setItem(storageKey, 0);
+                    announcementsViewed = 0;
+                    //console.log(localStorage.getItem('announcements_viewed', 0));
+                }
+
+                let shouldShowModal = false;
+
+                // If viewed 3 announcements already, show modal
+                if (parseInt(announcementsViewed) > 3) {
+                    shouldShowModal = true;
+                    //console.log(shouldShowModal);
+                } else {
+                    localStorage.setItem(storageKey, parseInt(announcementsViewed) + 1);
+                }
+
+                //console.log('Announcements viewed:', parseInt(announcementsViewed));
+
+                if (shouldShowModal) {
+                                            //$('#modal-announcement-limit').modal("show");
+                                    }
+
+            });
+            </script>
+</body>
+
+</html>

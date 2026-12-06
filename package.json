@@ -1,0 +1,22 @@
+{
+  "name": "btc-treasury-analyzer",
+  "version": "1.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Bitcoin power law × CEBE treasury analytics — local web app",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "RUN_LIVE=1 node --test test/*.test.js",
+    "docker:build": "docker build -t btc-treasury-analyzer .",
+    "docker:run": "docker run -d --name btc-treasury-analyzer -p 2100:80 -v bta-cache:/data --restart unless-stopped btc-treasury-analyzer"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "unpdf": "^1.1.0"
+  }
+}

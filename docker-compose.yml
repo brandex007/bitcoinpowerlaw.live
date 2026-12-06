@@ -1,0 +1,17 @@
+services:
+  btc-treasury-analyzer:
+    build: .
+    image: btc-treasury-analyzer:latest
+    container_name: btc-treasury-analyzer
+    ports:
+      - "2100:80"          # host port 2100 → container port 80
+    environment:
+      # read from ./.env next to this file if present
+      CEBE_API_KEY: ${CEBE_API_KEY:-}
+      SEC_USER_AGENT: ${SEC_USER_AGENT:-BtcTreasuryAnalyzer research-tool contact@example.com}
+    volumes:
+      - bta-cache:/data
+    restart: unless-stopped
+
+volumes:
+  bta-cache:
